@@ -1,0 +1,33 @@
+#include <stdio.h>
+#include <locale.h>
+
+int main() {
+    setlocale(LC_ALL, "Russian");
+
+    float a[10][10];
+    int n, m, i, j;
+    float min, p, temp;
+    int min_i = -1, min_j = -1;
+
+    printf("Введите количество строк n (от 3 до 10): ");
+    scanf("%d", &n);
+    printf("Введите количество столбцов m (до 10): ");
+    scanf("%d", &m);
+
+    for (i = 0; i < n; i++) {
+        for (j = 0; j < m; j++) {
+            printf("a[%d][%d] = ", i, j);
+            scanf("%f", &a[i][j]);
+        }
+    }
+
+    for (i = 0; i < n; i++) {
+        for (j = 0; j < m; j++) {
+            if (a[i][j] > 0) {
+                if (min_i == -1 || a[i][j] < min) {
+                    min = a[i][j];
+                    min_i = i;
+                    min_j = j;
+                }
+            }
+        }
